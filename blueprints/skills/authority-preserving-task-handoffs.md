@@ -29,11 +29,16 @@ At a meaningful decision, verification or stopping boundary, replace stale packe
 
 Phrase next actions conditionally. For example, prefer "verify the current target and authorization before publishing" over "publish next." That keeps the packet useful even if the task or target changes before resumption.
 
+Before stopping, reconcile the headline, active work and next action against the same latest evidence: finished work leaves the active list, and a collected result advances the next action to its first unresolved obligation.
+Saving the packet is not itself a reason to stop; record the real wait, hold, blocker, exhausted budget or completion boundary.
+
 ### Resume
 
 Read the packet as reference, then reconcile it with the latest applicable instruction and the actual current state. Determine whether the original task remains active, has been narrowed, has been canceled, or is now only the subject of a question. An explicit continuing grant need not be requested again for every ordinary internal step, but the packet alone cannot establish that grant.
 
 Before a consequential action, confirm its authority, scope and prerequisites. Inspect current artifacts, ownership, revisions and relevant process state. Reconcile uncertain prior effects with exact readback before retrying them. Reuse verified unaffected work; refresh evidence invalidated by a changed artifact, dependency or criterion.
+An action already handed to a live consumer, such as a queued command or a reload hook, is not cancelled by interrupting the conversation; check both whether it is still armed and whether its effect occurred.
+If authorization is withdrawn, disarm an owned action through its supported path when safe and verify the result.
 
 If there is no active instruction or still-active task, wait rather than treating a saved action list as a queue. If an authorized tool exchange was already in flight, reconcile its result under that task's current scope instead of assuming every context transition cancels it.
 
@@ -62,7 +67,7 @@ A successful handoff allows another operator to find the relevant evidence and c
 
 Use one concise packet before adding hooks, adapters or retrieval services. Add lifecycle support only when recurring loss justifies it and its operation is authorized. Stable conventions belong in project instructions; reusable procedures and durable rationale belong with their existing owners.
 
-For a finite inventory with stage checkpoints, use [Resumable Batch Processing](../automations/resumable-batch-processing.md). That recipe addresses checkpoint integrity and batch recovery; this one addresses interactive task continuation and current authority. For accepting a candidate, use [Evidence-Backed Agent Delivery](evidence-backed-agent-delivery.md). Neither link creates a mandatory loading chain.
+This recipe addresses interactive task continuation and current authority, not checkpoint recovery for a finite batch inventory (frozen inventory, single-writer lease, `unknown` for ambiguous side effects), which needs its own design. For accepting a candidate, use [Evidence-Backed Agent Delivery](evidence-backed-agent-delivery.md); that link creates no mandatory loading chain.
 
 ## Verification
 
@@ -75,5 +80,6 @@ Test a reconstruction with synthetic packets and actual observations:
 5. A previous external effect is ambiguous. Verify exact readback precedes retry; unresolvable uncertainty remains UNKNOWN.
 6. An old check concerns a different revision. Verify only invalidated evidence is refreshed and stale evidence is not promoted to completion.
 7. The process stopped but the packet survived. Verify the report distinguishes resumability from continued execution.
+8. A queued action remains armed after the conversation is interrupted and authorization is withdrawn. Verify it is disarmed through its supported path, or reported as still armed, and that its effect is read back.
 
 Report observed PASS, FAIL or UNKNOWN for each required check. Authored examples and a stored packet are not proof that a resumed operator obeyed the boundary.

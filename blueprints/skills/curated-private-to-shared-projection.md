@@ -10,7 +10,7 @@ Use it when the same approved subset will be refreshed repeatedly. For one-off e
 
 - Exact source revision and regular files approved for consideration.
 - Private selection manifest, allowed extraction modes and destination layout.
-- Destination base, managed outputs and destination-owned content that must remain untouched.
+- Destination identity (a stable identifier, not only a name or URL that can be reused), base, managed outputs and destination-owned content that must remain untouched.
 - Audience, disclosure rules, licence obligations and task-specific authority.
 - Private staging, review and recovery locations, such as `<staging-dir>` and `<report-dir>`.
 
@@ -21,7 +21,7 @@ A path approval is not content clearance. If authority, source identity or desti
 1. Select individual source-relative files explicitly. Reject absolute or traversing paths, symlinks, duplicates, missing files, unsupported types and implicit recursive inclusion.
 2. Copy a file byte-for-byte only after its complete contents are certified for the audience. For a mixed file, extract only a uniquely marked approved section. Missing or duplicate markers fail closed; never fall back to the entire file.
 3. Build a clean staged candidate. Preserve approved relative layout or review a layout change first. Compare all additions, replacements and stale managed deletions with the destination base; never remove destination-owned content.
-4. Review populated bytes, local links, credentials, personal information, licence and environment assumptions. Check that the output makes sense without the private source. Keep disclosure policy and detailed lineage outside the output.
+4. Review populated bytes, local links, credentials, personal information, licence and environment assumptions. Check that the output makes sense without the private source. Keep disclosure policy and detailed lineage outside the output. Fix a defect in the private source, under that source's own authority or through its owner, and then refresh; without that authority, block the projection and report the defect. Do not patch only the destination or add export-time rewriting to hide it. For an existing destination, report stale copies separately from defects still present in the source; byte equality with the source is not disclosure clearance.
 5. Under explicit apply authority, install only the reviewed managed set and read it back. Upload, Git publication and visibility changes require their own scoped authority and exact payload review. A selector must not automatically commit or push.
 
 ### Synthetic example
@@ -33,6 +33,8 @@ A manifest permits `guide.md` as a reviewed complete file and a uniquely marked 
 Never copy private history, policy, configuration, credentials or runtime evidence into the shared payload. Even source paths and hashes may disclose sensitive information; share only deliberately approved attribution. Keep full lineage private.
 
 Installed hooks and public CI are partial controls, not pre-upload privacy clearance. Review exact outgoing refs, messages, titles, bodies and attachments before uploading; API payloads bypass Git hooks. Public diagnostics contain safe categories/counts, not private filenames, matches or surrounding text.
+
+Scan for credentials at both boundaries: the certified outgoing stage before upload, and the actual destination history and refs before publication. A whole-source scan cannot substitute for either. Report raw scanner status, reviewed finding disposition and publication clearance separately; a reviewed false positive does not turn a failed scan into a pass.
 
 Neither a private destination nor passing structural checks grants publication authority. If the candidate changes after review, recheck the changed payload rather than substituting new source silently.
 

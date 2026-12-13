@@ -14,7 +14,7 @@ Compare declared configuration intent with the current configuration state. Prod
 
 ## Flow
 
-1. Read the declared settings and current state without changing either.
+1. Read the declared settings and current state without changing either. Bind the current-state read to the same target the declared settings describe; when current state is partitioned (per profile, environment, or tenant), read each declared item from the partition that owns it. A wrong or empty target makes every declared setting look missing, so confirm the target before reporting that as drift. A missing partition means its settings are missing; an unreadable or malformed one is an unreadable input.
 2. Compare names, structure, and non-secret values needed to identify drift.
 3. Classify missing, added, changed, and unreadable settings.
 4. Keep unrelated local changes separate from configuration findings.
@@ -39,7 +39,7 @@ Return a report with the compared scope, drift categories, unreadable inputs, un
 
 ## Adaptation
 
-Map the declared-intent files and current-state reader for the repository in scope. Keep the comparison read-only, preserve the same failure boundaries, and describe any narrower coverage in the report.
+Map the declared-intent files and current-state reader for the repository in scope. Keep the comparison read-only, preserve the same failure boundaries, and describe any narrower coverage in the report. If the operator treats a class of short-lived, undeclared entries (such as one-time tasks) as outside declared intent, exclude that class by an explicit rule and name the exclusion in the report rather than silently dropping findings. When auditing a change, capture a baseline of findings before it, or use a recorded one, and report the changed items' result separately from pre-existing drift; with no baseline, report that split as unknown.
 
 ## Verification
 
