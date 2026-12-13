@@ -17,17 +17,16 @@ When adapting or rebuilding an implementation, reconcile the blueprint with actu
 On-demand capabilities:
 
 - [Authority-Preserving Task Handoffs](skills/authority-preserving-task-handoffs.md)
-- [Claim-to-Source Verification](skills/claim-to-source-verification.md)
 - [Bounded Context Retrieval](skills/bounded-context-retrieval.md)
+- [Claim-to-Source Verification](skills/claim-to-source-verification.md)
 - [Configuration Drift Audit](skills/configuration-drift-audit.md)
-- [Customer Request to Testable Brief](skills/customer-request-to-testable-brief.md)
 - [Curated Private-to-Shared Projection](skills/curated-private-to-shared-projection.md)
+- [Customer Request to Testable Brief](skills/customer-request-to-testable-brief.md)
 - [Evidence-Backed Agent Delivery](skills/evidence-backed-agent-delivery.md)
 - [Evidence-First Tool Evaluation](skills/evidence-first-tool-evaluation.md)
 - [Evidence-Led Capability Improvement](skills/evidence-led-capability-improvement.md)
 - [Hypothesis-Driven Troubleshooting](skills/hypothesis-driven-troubleshooting.md)
-- [Owner-Mediated Index Visibility](skills/owner-mediated-index-visibility.md)
-- [Ownership-Aware Capability Consolidation](skills/ownership-aware-capability-consolidation.md)
+- [Independent Review Scaled to Risk](skills/independent-review-scaled-to-risk.md)
 - [Provenance-First Knowledge Capture](skills/provenance-first-knowledge-capture.md)
 - [Repository Readiness and Refactor Assessment](skills/repository-readiness-and-refactor-assessment.md)
 - [Source-to-Runtime Adoption](skills/source-to-runtime-adoption.md)
@@ -35,10 +34,10 @@ On-demand capabilities:
 
 Suggested automations:
 
-- [Skill Library Hygiene Review](automations/skill-library-hygiene-review.md)
+- [Bounded Unattended Jobs](automations/bounded-unattended-jobs.md)
 - [Scheduled Signal Briefing](automations/scheduled-signal-briefing.md)
-- [Resumable Batch Processing](automations/resumable-batch-processing.md)
-- [Selective Stable-Release Watch](automations/selective-stable-release-watch.md)
+- [Selective Stable Release Watch](automations/selective-stable-release-watch.md)
+- [Skill Library Hygiene Review](automations/skill-library-hygiene-review.md)
 
 ## Authoring contract
 

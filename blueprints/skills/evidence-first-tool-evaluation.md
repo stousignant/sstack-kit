@@ -21,7 +21,7 @@ Before a trial, define representative held inputs, comparable conditions, expect
 ### Reconstruct the decision
 
 1. State the gap in observable terms and establish the incumbent's limitation. Check the smallest no-build or no-adoption option first.
-2. Inspect primary evidence only for claims that could change the choice: official documentation for stated behavior; versioned source, tests, or release notes for shipped behavior; recorded checks for local observations; and the official proposal record for open work. Preserve disagreements.
+2. Inspect primary evidence only for claims that could change the choice: official documentation for stated behavior; versioned source, tests, or release notes for shipped behavior; recorded checks for local observations; and the official proposal record for open work. For an upgrade, compare the installed version with the exact target release, separating genuinely new capabilities from ones the baseline already has, fixes, removals, and changed defaults. Preserve disagreements.
 3. Keep a claim ledger with version, claim, source pointer or observation provenance, unknowns, and trial outcome. Unavailable evidence stays unknown.
 4. If a consequential question remains, run a bounded reversible trial only with the owner's permission. Keep workload, permissions, and conditions comparable; do not upload private inputs without explicit approval.
 5. Compare raw observations with predeclared thresholds, then state inference and limitations separately. Choose adoption, qualified use, incumbent retention, build, or no action only as supported.
@@ -43,6 +43,7 @@ B fails the predeclared threshold; A has no verifiable shipped behavior to trial
 - Research, trial, install, promotion, and live enablement are distinct actions with separate authority. Research approval is not trial or deployment approval.
 - Never trial without explicit permission for scope, environment, inputs, and limits. Do not request credentials or upload data without explicit approval.
 - A documented, implemented, security-passed, or impressive feature is not proof it solves the gap.
+- Separately documented features do not prove a working end-to-end workflow. Name the untested boundary and, when authorized, exercise one small real path before recommending wider adoption.
 - Do not let weighted scores conceal a must-have failure or claim precise gains from a tiny or unmatched sample.
 - Scale source checks and trial breadth with the stakes; this is a targeted decision, not an exhaustive comparison.
 - Roll back only trial-owned changes. Preserve unrelated work; isolate or pause if ownership is unclear.

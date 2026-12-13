@@ -27,12 +27,15 @@ For each candidate source, record:
 - Reachability: opened, unavailable, blocked, or not checked.
 - Identity: confirmed, mismatched, or uncertain.
 - Support: direct, indirect, contradictory, absent in checked material, or not assessed.
+- Standing: current, corrected, retracted, disputed, or not checked.
 
 Do not collapse these states. An accessible page may be the wrong source; the intended source may not address the claim. A failed open says nothing about truth, and silence in a bounded excerpt does not show that contrary evidence is absent.
 
 ### Assess and prioritize
 
 Read enough context to retain definitions, caveats, dates, and relevant passages or data. Mark support direct only when material states the claim or data straightforwardly entails it; explain indirect inference. For quantitative claims, check units, denominator, population, period, and method. For causal claims, assess causal evidence and alternatives; timing or correlation alone is insufficient.
+For a claim resting on a study or dataset, trace it through publication, method and data: note whether the cited figure appears in the data or only in a summary, and check for corrections, retractions, credible critiques and independent replications.
+When a conclusion depends on a calculation or on values extracted from a document or image, a valid citation does not verify the transformation; check the inputs, the transformation and consequential extracted values against the original.
 
 Group sources by evidence origin. Pages repeating one announcement, dataset, or wire report are one lineage, not independent corroboration. Separate evidence independence from methodological similarity: replications with independently collected observations may use the same method, while different analyses of shared data are not independent observations. Mark unclear lineage as uncertain. Preserve each source's scope, version, and date; newer evidence about another release or population does not automatically supersede older evidence.
 
@@ -85,5 +88,6 @@ Use synthetic records with observable expected states:
 5. **Causal overreach:** A before-and-after table shows association only. Assess its numbers separately; do not mark causation supported.
 6. **Unavailable evidence:** A source will not open and no adequate excerpt exists. Expect unresolved, not false.
 7. **Conflict and budget:** Distinct sources disagree while a lower-risk claim is skipped at the limit. Expect contested for the first and an unchecked boundary for the second.
+8. **Withdrawn study:** A fabricated paper states the claim directly but carries a retraction notice. Expect confirmed identity, direct support, retracted standing, and a disposition of unsupported or unresolved, never supported.
 
 A fixture passes only when the ledger keeps dimensions separate and the report preserves uncertainty and coverage limits. Naming a check without an observed record is not evidence that it ran.

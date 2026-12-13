@@ -12,7 +12,7 @@ Keep release recency separate from adoption value. Newest does not mean recommen
 
 ### Minimum reconstruction
 
-Use a reviewed inventory with stable project identity, approved release source, installed component and current version probe, lifecycle scope (for example, active or parked), and relevant local context. Record probe authority, observation time, and version-to-tag mapping. A previous report is not a current probe.
+Use a reviewed inventory with stable project identity, approved release source, installed component and current version probe, lifecycle scope (for example, active or parked), and relevant local context. Record probe authority, whether each probe is verified read-only (with its evidence), observation time, and version-to-tag mapping. A previous report is not a current probe.
 
 For each upstream, define read-only release evidence sufficient to enumerate stable releases, dates, and canonical references. Record retrieval time, bounds, and history completeness. Also define report destination, cadence, timezone, runtime/request limits, and any separately authorized recipient. Use placeholders such as `<report-dir>`; exclude credentials and private environment details.
 
@@ -21,7 +21,7 @@ For each upstream, define read-only release evidence sufficient to enumerate sta
 ### Compare the complete interval
 
 1. Freeze the run cutoff and validate inventory; do not discover extra projects implicitly. Keep ambiguous aliases unresolved.
-2. Probe every in-scope installed version now. Failed, missing, or unmappable results are `version-unknown`.
+2. Probe every in-scope installed version now. Run only probes verified as read-only: some tools finish pending updates, run migrations, or refresh installed content when merely asked for their version. Failed, missing, unmappable, or unsafe-to-run probes are `version-unknown`.
 3. Query only approved sources within bounds. Exclude drafts, prereleases, nightlies, and unreleased branch changes. Empty, failed, or rate-limited responses do not prove freshness.
 4. Compare compatible versions and enumerate every stable release after the observed version through the newest verified stable release. Non-semver tags, ambiguous versions, or truncated history remain unresolved. Only a verified match to newest stable supports `verified-current`.
 5. Review the interval for useful additions, fixes, breaking changes, deprecations, security/support deadlines, and compatibility changes. Group repetitive patches only while stating the inspected range and retaining relevant exceptions; newest-only review is insufficient.
