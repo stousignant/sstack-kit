@@ -42,7 +42,7 @@ principles/
 blueprints/
   README.md       Detailed catalog and authoring contract
   skills/         On-demand capability designs
-  automations/    Designs for scheduled or resumable workflows
+  automations/    Designs for scheduled and unattended workflows
 ```
 
 Each blueprint recipe follows the same seven sections: Purpose, Inputs, Flow, Boundaries, Outputs, Adaptation, and Verification. Worked examples illustrate the design; they are not claims of an installed system or measured performance.
