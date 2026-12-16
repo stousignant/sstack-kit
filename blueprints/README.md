@@ -16,6 +16,7 @@ When adapting or rebuilding an implementation, reconcile the blueprint with actu
 
 On-demand capabilities:
 
+- [Attention-Led Goal Compass](skills/attention-led-goal-compass.md)
 - [Authority-Preserving Task Handoffs](skills/authority-preserving-task-handoffs.md)
 - [Bounded Context Retrieval](skills/bounded-context-retrieval.md)
 - [Claim-to-Source Verification](skills/claim-to-source-verification.md)
@@ -35,6 +36,7 @@ On-demand capabilities:
 Suggested automations:
 
 - [Bounded Unattended Jobs](automations/bounded-unattended-jobs.md)
+- [Nightly Agent Dream Cycle](automations/nightly-agent-dream-cycle.md)
 - [Scheduled Signal Briefing](automations/scheduled-signal-briefing.md)
 - [Selective Stable Release Watch](automations/selective-stable-release-watch.md)
 - [Skill Library Hygiene Review](automations/skill-library-hygiene-review.md)
