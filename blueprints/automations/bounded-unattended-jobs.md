@@ -22,7 +22,7 @@ How a job works should improve every run; what it may do should not drift. If pe
 ### Minimum build: three parts
 
 1. **Procedure.** One document holds how to run: sources, steps, templates, checks, output shape. It names the grant and says the grant wins, but never lists permissions. It may improve after runs.
-2. **Grant.** One document with a **May** list and a **Never** list. Name every authorized command in full, every path and destination written, merge yes or no (and under which gates), channels, who granted it and when, and a review-by date. Include a closed list of paths the job must never merge or apply changes to, its own grant, gate, and scheduler entry among them; it may at most propose a change there as a draft for a human. A machine-readable summary is optional; the prose lists stay the authority.
+2. **Grant.** A short document: a machine-readable header naming every path and destination the job writes, merge yes or no (and under which gates), and its channels, then only the lines a run needs that the header cannot say (an exact publish or merge command, a condition on a write, a merge gate). Shared hard limits live in one separate document every job obeys; the grant points to it rather than restating it. Every merging job's gate refuses one shared lock list of paths it must never merge or apply changes to: the hard limits and the code that enforces them, with each merging job's own grant, gate, and scheduler entry among them. A job may at most propose a change there as a draft for a human.
 3. **Short prompt.** A few lines naming the procedure and grant, telling the run to read the grant before any other action, and stopping if either cannot be read. A run that cannot see its limits does not guess them.
 
 ### Each run
@@ -30,7 +30,7 @@ How a job works should improve every run; what it may do should not drift. If pe
 1. Read the grant, then the procedure.
 2. If the previous run's output is still pending (an open draft, an unprocessed report), skip or carry it forward rather than stacking a second copy.
 3. Work in an isolated workspace, writing only what the grant names.
-4. Pass the gate. By default the job opens a draft. A merge grant allows merging only after declared validation passes on the exact final head and an independent reviewer, not the job's own context, has reviewed it (a later fix-up delta needs the same inspection the review rule requires). A closed-list change always stays a draft.
+4. Pass the gate. By default the job opens a draft. A merge grant allows merging only after declared validation passes on the exact final head and an independent reviewer, not the job's own context, has reviewed it (a later fix-up delta needs the same inspection the review rule requires). A lock-list change always stays a draft.
 5. Report work done, skipped, and left open to `<report-channel>`; post failures, blocked gates, and decisions it may not make to `<attention-channel>`.
 6. Clean up idempotently on every exit path, removing only its own temporary workspace and unpublished branches, so a rerun after a crash starts clean; a job that processes a long inventory keeps its checkpoint state and resumes from it instead.
 
@@ -60,7 +60,7 @@ Each job has a procedure, a grant, a short prompt, and a manifest entry matching
 
 A read-and-report job can have a one-line grant; a script-only job needs no procedure document, but any write authority still goes in a grant. When the procedure holds the steps a job's merges must pass, keep it outside the self-editing surface too, or a learning edit could change a gate and use it the same night.
 
-Choose the merge default by consequence: drafts cost attention, wrong merges cost a revert. Grant merge only where validation and review catch the likely failures and reverting is cheap. A structural test can enforce the shape: prompt length cap, grant named in the prompt, grant outside the self-editing surface, closed list intact. For a one-off run, a short prompt suffices.
+Choose the merge default by consequence: drafts cost attention, wrong merges cost a revert. Grant merge only where validation and review catch the likely failures and reverting is cheap. A structural test can enforce the shape: prompt length cap, grant named in the prompt, grant outside the self-editing surface, lock list intact, and the set of merging jobs pinned so a new one cannot skip it. For a one-off run, a short prompt suffices.
 
 ## Verification
 
